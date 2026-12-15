@@ -1,0 +1,103 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"6 ./i2c.h
+[; ;./i2c.h: 6: void i2c_start(void);
+[v _i2c_start `(v ~T0 @X0 0 ef ]
+"9
+[; ;./i2c.h: 9: void i2c_write(unsigned char data);
+[v _i2c_write `(v ~T0 @X0 0 ef1`uc ]
+"8
+[; ;./i2c.h: 8: void i2c_stop(void);
+[v _i2c_stop `(v ~T0 @X0 0 ef ]
+"7
+[; ;./i2c.h: 7: void i2c_rep_start(void);
+[v _i2c_rep_start `(v ~T0 @X0 0 ef ]
+"10
+[; ;./i2c.h: 10: unsigned char i2c_read(void);
+[v _i2c_read `(uc ~T0 @X0 0 ef ]
+"12 eeprom.c
+[; ;eeprom.c: 12: void external_eeprom_write(unsigned char addr, unsigned char data)
+[v _external_eeprom_write `(v ~T0 @X0 1 ef2`uc`uc ]
+"13
+[; ;eeprom.c: 13: {
+{
+[e :U _external_eeprom_write ]
+"12
+[; ;eeprom.c: 12: void external_eeprom_write(unsigned char addr, unsigned char data)
+[v _addr `uc ~T0 @X0 1 r1 ]
+[v _data `uc ~T0 @X0 1 r2 ]
+"13
+[; ;eeprom.c: 13: {
+[f ]
+"14
+[; ;eeprom.c: 14:     i2c_start();
+[e ( _i2c_start ..  ]
+"15
+[; ;eeprom.c: 15:     i2c_write(0xA0);
+[e ( _i2c_write (1 -> -> 160 `i `uc ]
+"16
+[; ;eeprom.c: 16:     i2c_write(addr);
+[e ( _i2c_write (1 _addr ]
+"17
+[; ;eeprom.c: 17:     i2c_write(data);
+[e ( _i2c_write (1 _data ]
+"18
+[; ;eeprom.c: 18:     i2c_stop();
+[e ( _i2c_stop ..  ]
+"19
+[; ;eeprom.c: 19:     for(unsigned int wait=3000;wait--;);
+{
+[v _wait `ui ~T0 @X0 1 a ]
+[e = _wait -> -> 3000 `i `ui ]
+[e $U 5  ]
+[e :U 2 ]
+[e :U 5 ]
+[e $ != -- _wait -> -> 1 `i `ui -> -> 0 `i `ui 2  ]
+[e :U 3 ]
+}
+"20
+[; ;eeprom.c: 20: }
+[e :UE 1 ]
+}
+"22
+[; ;eeprom.c: 22: unsigned char external_eeprom_read(unsigned char addr)
+[v _external_eeprom_read `(uc ~T0 @X0 1 ef1`uc ]
+"23
+[; ;eeprom.c: 23: {
+{
+[e :U _external_eeprom_read ]
+"22
+[; ;eeprom.c: 22: unsigned char external_eeprom_read(unsigned char addr)
+[v _addr `uc ~T0 @X0 1 r1 ]
+"23
+[; ;eeprom.c: 23: {
+[f ]
+"24
+[; ;eeprom.c: 24:     i2c_start();
+[e ( _i2c_start ..  ]
+"25
+[; ;eeprom.c: 25:     i2c_write(0xA0);
+[e ( _i2c_write (1 -> -> 160 `i `uc ]
+"26
+[; ;eeprom.c: 26:     i2c_write(addr);
+[e ( _i2c_write (1 _addr ]
+"27
+[; ;eeprom.c: 27:     i2c_rep_start();
+[e ( _i2c_rep_start ..  ]
+"28
+[; ;eeprom.c: 28:     i2c_write(0xA1);
+[e ( _i2c_write (1 -> -> 161 `i `uc ]
+"29
+[; ;eeprom.c: 29:     unsigned char ch=i2c_read();
+[v _ch `uc ~T0 @X0 1 a ]
+[e = _ch ( _i2c_read ..  ]
+"30
+[; ;eeprom.c: 30:     i2c_stop();
+[e ( _i2c_stop ..  ]
+"31
+[; ;eeprom.c: 31:     return ch;
+[e ) _ch ]
+[e $UE 6  ]
+"32
+[; ;eeprom.c: 32: }
+[e :UE 6 ]
+}
